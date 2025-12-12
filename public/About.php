@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Benefits</title>
+    <title>About</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div class="container">
             <nav>
-                <div class="logo">Prem <span>Enterprises</span></div>
+               <div class="logo">Prem <span>Enterprises </span>Pvt Ltd</div>
                 <div class="nav-links">
-                     <a href="index.php">Home</a>
+                 <a href="index.php">Home</a>
                     <a href="Services.php">Services</a>
                     <a href="About.php">About</a>
                     <a href="Student Benefits.php">Student Benefits</a>
                     <a href="Online_Update.php">Online Update</a>
                     <a href="Contact.php">Contact</a>
-                     <a href="Register.php">Register</a>
-                    <a href="Login.php">Login</a>
+                     <!-- <a href="Register.php">Register</a>
+                    <a href="Login.php">Login</a> -->
                 </div>
                 <div class="mobile-menu">
                     <i class="fas fa-bars"></i>
@@ -27,41 +27,18 @@
             </nav>
         </div>
     </header>
-    <!-- Student Benefits -->
-    <section class="benefits" id="benefits">
+     <!-- About -->
+<section class="about" id="about">
         <div class="container">
-            <div class="section-title">
-                <h2>Student Benefits</h2>
-                <p>We provide special advantages to help students succeed in their tech careers</p>
-            </div>
-            <div class="benefits-grid">
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-percentage"></i>
-                    </div>
-                    <h3>Special Discounts</h3>
-                    <p>Exclusive discounts on all our services for students with valid ID cards.</p>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Prem Enterprises</h2>
+                    <p>Prem Enterprises Pvt Ltd is a leading provider of software solutions and freelancing services with a strong commitment to supporting students in their technology journey.</p>
+                    <p>We understand the challenges students face when entering the tech industry, which is why we offer special discounts and opportunities to help them grow their skills and careers.</p>
+                    <p>Our team of experienced professionals is dedicated to delivering high-quality services while maintaining affordable pricing for our student clients.</p>
                 </div>
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-hands-helping"></i>
-                    </div>
-                    <h3>Mentorship</h3>
-                    <p>Guidance and mentorship from experienced professionals in the industry.</p>
-                </div>
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-briefcase"></i>
-                    </div>
-                    <h3>Internship Opportunities</h3>
-                    <p>Chance to work on real projects and gain practical experience.</p>
-                </div>
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3>Training Programs</h3>
-                    <p>Special training sessions to enhance technical skills and knowledge.</p>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Our Team">
                 </div>
             </div>
         </div>

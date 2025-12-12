@@ -1,31 +1,9 @@
-<?php
-include 'config.php';
-session_start();
-
-if(isset($_POST["submit"])){
-    $username = $_POST['username'];
-    // $mobile = $_POST['mobile'];
-    // $email = $_POST['email'];
-    $password = md5($_POST['password']);
-
-    $selectquery = "select * from prementerprises_register where username='$username' && password='$password' ";
-    $query = mysqli_query($conn, $selectquery);
-    $num = mysqli_num_rows($query); 
-    if($num > 0){
-        $_SESSION['username'] = $username;
-        header('location:Dashboard.php');
-    }else{
-        echo "<script>alert('Invalid username or password');</script>";
-    }
-}
-
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Update Services</title>
+    <title>Prem Enterprises Pvt Ltd - Software & Freelancing Solutions</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -34,15 +12,15 @@ if(isset($_POST["submit"])){
     <header>
         <div class="container">
             <nav>
-                <div class="logo">Prem <span>Enterprises</span></div>
+                <div class="logo">Prem <span>Enterprises </span>Pvt Ltd</div>
                 <div class="nav-links">
-                    <a href="index.php">Home</a>
+                   <a href="index.php">Home</a>
                     <a href="Services.php">Services</a>
                     <a href="About.php">About</a>
                     <a href="Student Benefits.php">Student Benefits</a>
                     <a href="Online_Update.php">Online Update</a>
                     <a href="Contact.php">Contact</a>
-                    <a href="Register.php">Register</a>
+                     <!-- <a href="Register.php">Register</a> -->
                     <a href="Login.php">Login</a>
                 </div>
                 <div class="mobile-menu">
@@ -51,7 +29,6 @@ if(isset($_POST["submit"])){
             </nav>
         </div>
     </header>
-<main>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
@@ -61,20 +38,8 @@ if(isset($_POST["submit"])){
             <p>Prem Enterprises Pvt Ltd provides cutting-edge software development, freelancing services, and computer solutions with special benefits for students.</p>
             <a href="#contact" class="cta-button">Get Started</a>
         </div>
-        <div class="Login-form">
-            <form method="post">
-                <h2>Login Form</h2>
-                <label for="username">Username:</label>
-                <input type="text" id="username" name="username" placeholder="Enter Username" required>
-        
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" placeholder="Enter Password" required>
-        
-                <button type="submit" name="submit">Login</button>
-            </form>
-        </div>
     </section>
-</main>
+
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -96,7 +61,6 @@ if(isset($_POST["submit"])){
                         <li><a href="#services">Services</a></li>
                         <li><a href="#about">About Us</a></li>
                         <li><a href="#benefits">Student Benefits</a></li>
-                        <li><a href="#online-update">Online Update</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
@@ -106,7 +70,6 @@ if(isset($_POST["submit"])){
                         <li><a href="#">Software Development</a></li>
                         <li><a href="#">Freelancing Services</a></li>
                         <li><a href="#">Computer Formatting</a></li>
-                        <li><a href="#">Online Update</a></li>
                         <li><a href="#">IT Consulting</a></li>
                         <li><a href="#">Student Programs</a></li>
                     </ul>

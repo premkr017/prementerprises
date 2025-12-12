@@ -1,24 +1,48 @@
+<?php
+include 'config.php';
+session_start();
+
+if(isset($_POST["submit"])){
+    $username = $_POST['username'];
+    // $mobile = $_POST['mobile'];
+    // $email = $_POST['email'];
+    $password = md5($_POST['password']);
+
+    $selectquery = "select * from prementerprises_register where username='$username' && password='$password' ";
+    $query = mysqli_query($conn, $selectquery);
+    $num = mysqli_num_rows($query); 
+    if($num > 0){
+        $_SESSION['username'] = $username;
+        header('location:Dashboard.php');
+    }else{
+        echo "<script>alert('Invalid username or password');</script>";
+    }
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About</title>
+    <title>Online Update Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Header -->
     <header>
         <div class="container">
             <nav>
-                <div class="logo">Prem <span>Enterprises</span></div>
+                <div class="logo">Prem <span>Enterprises </span>Pvt Ltd</div>
                 <div class="nav-links">
-                 <a href="index.php">Home</a>
-                    <a href="Services.php">Services</a>
+                    <a href="index.php">Home</a>
+                    <!-- <a href="Services.php">Services</a>
                     <a href="About.php">About</a>
                     <a href="Student Benefits.php">Student Benefits</a>
                     <a href="Online_Update.php">Online Update</a>
-                    <a href="Contact.php">Contact</a>
-                     <a href="Register.php">Register</a>
+                    <a href="Contact.php">Contact</a> -->
+                    <a href="Register.php">Register</a>
                     <a href="Login.php">Login</a>
                 </div>
                 <div class="mobile-menu">
@@ -27,34 +51,42 @@
             </nav>
         </div>
     </header>
-     <!-- About -->
-<section class="about" id="about">
+<main>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
         <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2>About Prem Enterprises</h2>
-                    <p>Prem Enterprises Pvt Ltd is a leading provider of software solutions and freelancing services with a strong commitment to supporting students in their technology journey.</p>
-                    <p>We understand the challenges students face when entering the tech industry, which is why we offer special discounts and opportunities to help them grow their skills and careers.</p>
-                    <p>Our team of experienced professionals is dedicated to delivering high-quality services while maintaining affordable pricing for our student clients.</p>
-                </div>
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Our Team">
-                </div>
-            </div>
+            <h1>Prem Enterprises Pvt Ltd <br> Innovative Software & Freelancing Solutions</h1>
+            <!-- <h1>Innovative Software & Freelancing Solutions</h1> -->
+            <p>Prem Enterprises Pvt Ltd provides cutting-edge software development, freelancing services, and computer solutions with special benefits for students.</p>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+        <div class="Login-form">
+            <form method="post">
+                <h2>Login Form</h2>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter Username" required>
+        
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+        
+                <button type="submit" name="submit">Login</button>
+            </form>
         </div>
     </section>
+</main>
     <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
-                    <h3>Prem Enterprises</h3>
+                    <h3>Prem Enterprises Pvt Ltd</h3>
                     <p>Providing innovative software and freelancing solutions with special benefits for students.</p>
                     <div class="social-links">
-                        <a href="www.facebook.com"><i class="fab fa-facebook-f"></i></a>
-                        <a href="www.twiter.com"><i class="fab fa-twitter"></i></a>
-                        <a href="www.linkedin.com"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="www.instagram.com"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1DEmz5r4LS/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/Rolex01Mr?t=V-QGkx65zVIVrQHgSH6J7w&s=09"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com/in/ritik-kumar-542814286/"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/im___professor?igsh=MWo5eWRqcHhqc2wyOQ=="><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
                 <div class="footer-column">
@@ -64,6 +96,7 @@
                         <li><a href="#services">Services</a></li>
                         <li><a href="#about">About Us</a></li>
                         <li><a href="#benefits">Student Benefits</a></li>
+                        <li><a href="#online-update">Online Update</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
@@ -73,6 +106,7 @@
                         <li><a href="#">Software Development</a></li>
                         <li><a href="#">Freelancing Services</a></li>
                         <li><a href="#">Computer Formatting</a></li>
+                        <li><a href="#">Online Update</a></li>
                         <li><a href="#">IT Consulting</a></li>
                         <li><a href="#">Student Programs</a></li>
                     </ul>
@@ -91,6 +125,7 @@
             </div>
         </div>
     </footer>
-    <script src="script.js"></script>
+
+<script src="script.js"></script>
 </body>
 </html>

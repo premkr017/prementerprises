@@ -14,14 +14,8 @@
             <nav>
                 <div class="logo">Prem <span>Enterprises </span>Pvt Ltd</div>
                 <div class="nav-links">
-                   <a href="index.php">Home</a>
-                    <a href="Services.php">Services</a>
-                    <a href="About.php">About</a>
-                    <a href="Student Benefits.php">Student Benefits</a>
-                    <a href="Online_Update.php">Online Update</a>
-                    <a href="Contact.php">Contact</a>
-                     <a href="Register.php">Register</a>
-                    <a href="Login.php">Login</a>
+                   <a href="Logout.php">Logout</a>
+                     <a href="Dashboard.php">Dashboard</a>
                 </div>
                 <div class="mobile-menu">
                     <i class="fas fa-bars"></i>
@@ -32,11 +26,21 @@
 
     <!-- Hero Section -->
     <section class="hero" id="home">
+        <section class="update-details" id="update">
         <div class="container">
             <h1>Prem Enterprises Pvt Ltd <br> Innovative Software & Freelancing Solutions</h1>
             <!-- <h1>Innovative Software & Freelancing Solutions</h1> -->
             <p>Prem Enterprises Pvt Ltd provides cutting-edge software development, freelancing services, and computer solutions with special benefits for students.</p>
             <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Update Details Section -->
+    
+        <div class="container">
+            <h2>Update Your Details</h2>
+            <p>Keep your profile information up to date for better services.</p>
+            <a href="update_details.php" class="cta-button">Update Details</a>
         </div>
     </section>
 

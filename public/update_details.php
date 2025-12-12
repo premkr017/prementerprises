@@ -1,9 +1,19 @@
+<?php
+include 'config.php';
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php');
+    exit();
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Update Services</title>
+    <title>Prem Enterprises Pvt Ltd - Software & Freelancing Solutions</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -12,16 +22,10 @@
     <header>
         <div class="container">
             <nav>
-                <div class="logo">Prem <span>Enterprises</span></div>
+                <div class="logo">Prem <span>Enterprises </span>Pvt Ltd</div>
                 <div class="nav-links">
-                    <a href="index.php">Home</a>
-                    <a href="Services.php">Services</a>
-                    <a href="About.php">About</a>
-                    <a href="Student Benefits.php">Student Benefits</a>
-                    <a href="Online_Update.php">Online Update</a>
-                    <a href="Contact.php">Contact</a>
-                    <a href="Register.php">Register</a>
-                    <a href="Login.php">Login</a>
+                   <a href="Logout.php">Logout</a>
+                   <a href="Dashboard.php">Dashboard</a>
                 </div>
                 <div class="mobile-menu">
                     <i class="fas fa-bars"></i>
@@ -29,41 +33,70 @@
             </nav>
         </div>
     </header>
-<main>
-
-    <!-- Hero Section -->
+  <!-- Update Details Section -->
+   <!-- Hero Section -->
     <section class="hero" id="home">
-        <div class="container">
+        <section class="update-details" id="update">
+            <div class="container">
+                <h2>Update Your Details</h2>
+               
+                <form> <p>Keep your profile information up to date for better services.</p>
+                <!-- <a href="update_details.php" class="cta-button">Update Details</a> -->
+                <h3>Update Your Details</h3>
+            <lebel>Username:</label>
+            <input type="text" name="username" placeholder="Enter your username" required>
+            <lebel>Name:</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+            <lebel>Email:</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+            <leber>Mobile:</label>
+            <input type="text" name="mobile" placeholder="Enter your mobile number" required>
+            <h4>Add Your Information</h4>
+            <lebel>Father Name</label>
+            <input type="text" name="father_name" placeholder="Enter your father name" required>
+            <lebel>Mother Name:</label>
+            <input type="text" name="mother_name" placeholder="Enter your mother name" required>
+            <lebel>Date of Birth:</label>
+            <input type="date" name="dob" placeholder="Enter your date of birth" required>
+            <lebel>Gender:</label>
+            <input type="text" name="gender" placeholder="Enter your gender" required>
+            <lebel>Religion:</label>
+            <input type="text" name="religion" placeholder="Enter your religion" required>
+            <lebel>Category:</label>
+            <input type="text" name="category" placeholder="Enter your category" required>
+            <lebel>Aadhar Number:</label>
+            <input type="text" name="aadhar_number" placeholder="Enter your aadhar number" required>
+            <lebel>Address:</label>
+            <input type="text" name="address" placeholder="Enter your address" required>
+            <lebel>Post Office</label>
+            <input type="text" name="post_office" placeholder="Enter your post office" required>
+            <lebel>Police Station:</label>
+            <input type="text" name="police_station" placeholder="Enter your police station" required>
+            <lebel>Pincode:</label>
+            <input type="text" name="pincode" placeholder="Enter your pincode" required>
+            <lebel>City:</label>
+            <input type="text" name="city" placeholder="Enter your city" required>
+            <lebel>District:</label>
+            <input type="text" name="district" placeholder="Enter your district" required>
+            <lebel>State:</label>
+            <input type="text" name="state" placeholder="Enter your state" required>
+            <button type="submit" name="update">Update Details</button>
+            </form>
+            </div>
+    
+        <!-- <div class="container">
             <h1>Prem Enterprises Pvt Ltd <br> Innovative Software & Freelancing Solutions</h1>
-            <!-- <h1>Innovative Software & Freelancing Solutions</h1> -->
+            <h1>Innovative Software & Freelancing Solutions</h1>
             <p>Prem Enterprises Pvt Ltd provides cutting-edge software development, freelancing services, and computer solutions with special benefits for students.</p>
             <a href="#contact" class="cta-button">Get Started</a>
-        </div>
-    </section>
-    <section>
-        <div class="main-box">
-            <div class="box1">i am a box 1 
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique aut quia consequatur voluptatem, expedita adipisci.</p>
-            </div>
-            <div class="box2">i am a box2 
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Libero, nam sunt! Facere facilis voluptatum nulla dolores quisquam, eum tempore quo est tenetur voluptates fugiat architecto sunt, mollitia placeat non enim?</p>
-            </div>
-            <div class="box3">i am a box 3
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Neque aperiam, pariatur voluptate saepe perspiciatis in delectus alias itaque, numquam non repellendus commodi hic unde. Dolorem molestiae ipsa tempore laudantium expedita!
-            </div>
-            <div class="box4">i am a box 4 
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nemo alias dolore nulla veniam illo, id distinctio magnam omnis perspiciatis eos doloribus odio quas? Ducimus distinctio amet quibusdam. Eaque, odit ipsum.
-            </div>
-            <div class="box5">i am a box 5 
-                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Id sunt libero quis, reprehenderit nemo architecto rem eos accusantium voluptas nulla quod asperiores unde dolore exercitationem maxime officia facere? Dolorum, laudantium?</p>
-            </div>
-            <div class="box6">i am a box6
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. In provident enim voluptatum rem nisi eum animi obcaecati! Similique numquam maxime nulla nemo laboriosam, suscipit tenetur culpa doloremque sit quisquam ut?
-            </div>
-        </div>
+        </div> -->
+        
+      
+        </section>
+
+        
     </section>
 
-</main>
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -85,7 +118,6 @@
                         <li><a href="#services">Services</a></li>
                         <li><a href="#about">About Us</a></li>
                         <li><a href="#benefits">Student Benefits</a></li>
-                        <li><a href="#online-update">Online Update</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
@@ -95,7 +127,6 @@
                         <li><a href="#">Software Development</a></li>
                         <li><a href="#">Freelancing Services</a></li>
                         <li><a href="#">Computer Formatting</a></li>
-                        <li><a href="#">Online Update</a></li>
                         <li><a href="#">IT Consulting</a></li>
                         <li><a href="#">Student Programs</a></li>
                     </ul>

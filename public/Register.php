@@ -47,14 +47,14 @@ if(isset($_POST["submit"])) {
     <header>
         <div class="container">
             <nav>
-                <div class="logo">Prem <span>Enterprises</span></div>
+                <div class="logo">Prem <span>Enterprises </span>Pvt Ltd</div>
                 <div class="nav-links">
                     <a href="index.php">Home</a>
-                    <a href="Services.php">Services</a>
+                    <!-- <a href="Services.php">Services</a>
                     <a href="About.php">About</a>
                     <a href="Student Benefits.php">Student Benefits</a>
                     <a href="Online_Update.php">Online Update</a>
-                    <a href="Contact.php">Contact</a>
+                    <a href="Contact.php">Contact</a> -->
                     <a href="Register.php">Register</a>
                     <a href="Login.php">Login</a>
                 </div>
